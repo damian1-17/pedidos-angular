@@ -1,59 +1,117 @@
-# FrontendPedidos
+# frontend-pedidos - Frontend Angular
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.1.0.
+Aplicación frontend desarrollada con Angular 17 y Bootstrap que consume la API REST del backend Jakarta EE para gestionar pedidos mediante un CRUD completo.
 
-## Development server
+---
 
-To start a local development server, run:
+## Tecnologías
+
+- Angular 17 (Standalone Components)
+- Bootstrap 5
+- TypeScript
+- HttpClient
+
+---
+
+## Estructura del Proyecto
+
+```
+src/
+├── main.ts
+├── index.html
+├── styles.css
+└── app/
+    ├── app.ts                        # Componente raíz
+    ├── app.html
+    ├── app.config.ts                 # Configuración (provideHttpClient)
+    ├── pedido/
+    │   ├── pedido.ts                 # Interface Pedido
+    │   ├── pedido.component.ts       # Componente CRUD
+    │   ├── pedido.html               # Template con tabla y modal
+    │   └── pedido.css
+    └── services/
+        └── pedido.service.ts         # Servicio HTTP
+```
+
+---
+
+## Requisitos Previos
+
+- Node.js 18+
+- Angular CLI 17+
+- Backend Jakarta EE corriendo en `http://localhost:8080`
+
+---
+
+## Instalación
+
+```bash
+# 1. Instalar dependencias
+npm install
+
+# 2. Instalar Bootstrap
+npm install bootstrap
+
+# 3. Verificar angular.json - styles debe incluir:
+# "node_modules/bootstrap/dist/css/bootstrap.min.css"
+```
+
+---
+
+## Ejecutar
 
 ```bash
 ng serve
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+La aplicación estará disponible en: **http://localhost:4200**
 
-## Code scaffolding
+---
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+## Configuración de la API
 
-```bash
-ng generate component component-name
+La URL base del backend se configura en `src/app/services/pedido.service.ts`:
+
+```typescript
+private apiUrl = 'http://localhost:8080/demojk/api/pedidos';
 ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+> **Nota:** El backend debe tener CORS habilitado. El `CorsFilter.java` en el proyecto Jakarta EE lo configura automáticamente.
 
-```bash
-ng generate --help
+---
+
+## Funcionalidades
+
+| Operación | Descripción |
+|---|---|
+| Listar | Muestra todos los pedidos en una tabla |
+| Crear | Abre un modal para registrar un nuevo pedido |
+| Editar | Abre un modal con los datos del pedido seleccionado |
+| Eliminar | Solicita confirmación y elimina el pedido |
+
+---
+
+## Modelo de Datos
+
+```typescript
+export interface Pedido {
+  id?: number;
+  cliente: string;
+  descripcion: string;
+  cantidad: number;
+  total: number;
+  fecha: string;
+}
 ```
 
-## Building
+---
 
-To build the project run:
+## Dependencia del Backend
 
-```bash
-ng build
-```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
+Asegúrate de que el backend Jakarta EE esté corriendo antes de usar la aplicación:
 
 ```bash
-ng test
+# En el proyecto demojk
+mvn clean package -DskipTests
+docker-compose up --build
 ```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
